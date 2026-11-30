@@ -28,7 +28,7 @@ export const PRODUTOS = [
   {
     id: 'resma',
     formato: 'Resma',
-    nome: 'Papel impermeável em resma',
+    nome: 'Papel resistente à água em resma',
     gramaturas: [],
     medidas: '[preencher]',
     usos: '[preencher]',
@@ -39,7 +39,7 @@ export const PRODUTOS = [
   {
     id: 'bobina',
     formato: 'Bobina',
-    nome: 'Papel impermeável em bobina',
+    nome: 'Papel resistente à água em bobina',
     gramaturas: [],
     medidas: '[preencher]',
     usos: '[preencher]',

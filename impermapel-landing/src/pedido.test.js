@@ -23,7 +23,7 @@ test('contato obrigatório e itens ou observação', () => {
 
 test('mensagem e link do WhatsApp', () => {
   const txt = mensagem([{ produto: bobina, gramatura: 80, qtd: 2000 }], contato);
-  assert.match(txt, /Papel impermeável em bobina · 80 g\/m² · 2\.000 kg/);
+  assert.match(txt, /Papel resistente à água em bobina · 80 g\/m² · 2\.000 kg/);
   assert.match(txt, /Empresa: Gráfica X/);
   const url = linkWhatsApp('55 (11) 91428-3589', txt);
   assert.ok(url.startsWith('https://wa.me/5511914283589?text='));

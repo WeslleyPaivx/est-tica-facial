@@ -1,6 +1,6 @@
 /* hero: o vídeo da água no papel cobre a primeira tela e se dissolve na cor da página; a ficha entra por cima */
 .hero { position: relative; padding-bottom: clamp(40px, 7vh, 88px); text-align: center; }
-.hero__fundo { position: absolute; inset: 0 0 auto; height: min(100%, 100svh); overflow: hidden; background: #c9a57c url('/img/agua.webp') center / cover; }
+.hero__fundo { position: absolute; inset: 0 0 auto; height: min(100%, 100svh); overflow: hidden; background: #efeadf url('/img/agua.webp') center / cover; }
 @media (max-width: 760px) { .hero__fundo { background-image: url('/img/agua-celular.webp'); } }
 .hero__video { width: 100%; height: 100%; object-fit: cover; }
 /* luz no centro para o título ler sobre o kraft e degradê até a cor da página no pé */
@@ -33,14 +33,14 @@
   letter-spacing: -0.036em;
 }
 .hero__titulo span { display: block; white-space: nowrap; }
-.hero__sub { max-width: 34em; margin: 20px auto 0; font-size: clamp(16px, 1.2vw, 18px); color: #3a3428; text-wrap: balance; }
+.hero__sub { max-width: 34em; margin: 20px auto 0; font-size: clamp(16px, 1.2vw, 18px); color: #45473f; text-wrap: balance; }
 .hero__botoes { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
 .hero__app { container-type: inline-size; max-width: 1020px; margin: clamp(48px, 9vh, 96px) auto 0; text-align: left; transition: opacity 1s var(--ease), translate 1.3s var(--ease); }
 .hero:not(.is-pronto) .hero__app { opacity: 0; translate: 0 70px; }
 
 @media (max-width: 760px) {
   .hero__conteudo { padding-top: 96px; }
-  .hero__titulo { font-size: clamp(34px, 10.4vw, 46px); }
+  .hero__titulo { font-size: clamp(29px, 8.6vw, 42px); }
   .hero__sub { font-size: 15.5px; }
   .hero__botoes .btn { height: 46px; padding: 0 16px; font-size: 15px; }
   .hero__app { margin-top: 40px; }

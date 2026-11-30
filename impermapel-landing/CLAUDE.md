@@ -8,7 +8,7 @@ multi-tenant) **não** valem aqui. Esta é a landing page de um cliente, feita a
 - **Dados da empresa e catálogo: só em `src/dados.js`.** Gramaturas, medidas e aplicações ainda estão `[preencher]`.
 - Pedido: nada vai a servidor. `src/pedido.js` monta a mensagem e o site abre o WhatsApp (ou o e-mail). Texto de quem
   preenche entra no DOM só por `textContent`.
-- O topo é um vídeo em loop da água escorrendo no papel kraft (`public/img/agua*.mp4`, gerado no Magnific), com
+- O topo é um vídeo em loop de gotas d’água sobre papel manteiga (o papel é resistente à água, não impermeável: não prometer que "não molha") (`public/img/agua*.mp4`, gerado no Magnific), com
   `agua*.webp` como imagem parada. Os vídeos só baixam depois do `load` e só rodam na tela (`main.js`).
 - A pasta `arquivos/` é o pacote comprado (não versionado, licença não permite publicar). Baixe de novo pelo MCP da
   Profitize (`abrir_meu_item` slug `prado`) se precisar.
