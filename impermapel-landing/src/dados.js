@@ -15,7 +15,8 @@ export const EMPRESA = {
 };
 
 // número que recebe os pedidos montados no site (DDI + DDD + número, só dígitos)
-export const WHATSAPP_PEDIDOS = '5511914283589';
+// TESTE: número provisório para receber os pedidos. Antes do lançamento, volte para '5511914283589' (e os data-whats nos HTML).
+export const WHATSAPP_PEDIDOS = '5511915722244';
 export const EMAIL_PEDIDOS = EMPRESA.emails[0];
 
 /**
