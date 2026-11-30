@@ -45,6 +45,16 @@ export const PRODUTOS = [
 ];
 
 export const SERVICOS = [
-  { id: 'rebobinamento', nome: 'Rebobinamento', texto: 'Seu papel rebobinado no tamanho de bobina que a sua produção usa. Medidas sob consulta.' },
-  { id: 'calandragem', nome: 'Calandragem de papel', texto: 'A mesma calandra que fecha a fibra do nosso papel, a serviço do seu. Sob consulta.' },
+  {
+    id: 'rebobinamento',
+    nome: 'Rebobinamento',
+    texto: 'Seu papel rebobinado no tamanho de bobina que a sua produção usa. Medidas sob consulta.',
+    foto: { src: '/img/rebobinamento-640.webp', srcset: '/img/rebobinamento-640.webp 640w, /img/rebobinamento.webp 936w', alt: 'Bobina de papel branco sendo rebobinada na fábrica da Impermapel' },
+  },
+  {
+    id: 'calandragem',
+    nome: 'Calandragem de papel',
+    texto: 'A mesma calandra que fecha a fibra do nosso papel, a serviço do seu. Sob consulta.',
+    foto: { src: '/img/calandragem.webp', alt: 'Cilindros da calandra da Impermapel' },
+  },
 ];
