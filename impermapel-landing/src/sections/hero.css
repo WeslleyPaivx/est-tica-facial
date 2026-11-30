@@ -1,0 +1,152 @@
+/* hero de borda a borda: céu atrás, a ficha no meio e as colinas na frente escondendo metade dela.
+   As medidas (--card-h, --land-*) vêm do motion/hero.js. */
+.hero {
+  position: relative;
+  height: var(--card-h, 100svh);
+  min-height: 100svh;
+  overflow: hidden;
+  background: var(--ceu-cor, #a4cbe7);
+  text-align: center;
+}
+.hero__ceu, .hero__colinas { position: absolute; left: var(--land-left, 0); width: var(--land-w, 100%); pointer-events: none; will-change: transform; }
+.hero__ceu { top: calc(var(--land-top, 0px) - var(--land-h, 100vh) * var(--ceu-ext, 0)); height: calc(var(--land-h, 100vh) * (1 + var(--ceu-ext, 0))); }
+.hero__colinas { z-index: 2; top: calc(var(--land-top, 0px) + var(--land-h, 100vh) * var(--col-top, 0.6)); height: calc(var(--land-h, 100vh) * var(--col-h, 0.4)); }
+.hero__ceu img, .hero__colinas img { width: 100%; height: 100%; object-fit: fill; }
+
+.hero__conteudo { position: relative; z-index: 1; padding: clamp(104px, 15vh, 150px) var(--respiro) 0; }
+.hero__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 12px 0 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  font-size: 13.5px;
+  transition: background-color var(--t-micro) var(--ease);
+}
+.hero__chip b { padding: 3px 9px; border-radius: 999px; background: var(--verde-700); color: #fff; font-weight: 500; font-size: 12.5px; }
+.hero__chip .ico { width: 14px; height: 14px; transition: transform var(--t-micro) var(--ease); }
+@media (hover: hover) {
+  :where(html:not(.is-scrolling)) .hero__chip:hover { background: #fff; }
+  :where(html:not(.is-scrolling)) .hero__chip:hover .ico { transform: translateX(3px); }
+}
+.hero__titulo {
+  margin-top: 22px;
+  font-family: var(--serifa);
+  font-weight: 400;
+  font-size: var(--t-hero);
+  line-height: 0.98;
+  letter-spacing: -0.036em;
+}
+.hero__titulo span { display: block; white-space: nowrap; }
+.hero__sub { max-width: 34em; margin: 20px auto 0; font-size: clamp(16px, 1.2vw, 18px); color: #3f4a3c; text-wrap: balance; }
+.hero__botoes { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.hero__app { container-type: inline-size; max-width: 1020px; margin: clamp(36px, 6vh, 64px) auto 0; text-align: left; }
+
+/* prova sobre a grama: desce com as colinas e apaga ao rolar */
+.hero__prova {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  top: calc(var(--crista, 70vh) + clamp(56px, 9vh, 96px));
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  padding: 0 var(--respiro);
+  color: #fff;
+  font-family: var(--serifa);
+  font-size: clamp(20px, 1.8vw, 27px);
+  letter-spacing: -0.02em;
+  text-shadow: 0 1px 18px rgba(20, 40, 10, 0.55);
+  pointer-events: none;
+  transition: opacity 0.6s var(--ease);
+}
+.hero__prova.is-longe { opacity: 0; }
+
+/* entrada: as colinas assentam e a ficha sobe de trás delas quando as imagens chegam */
+.hero__colinas { transition: translate 1.4s var(--ease); }
+.hero__app { transition: opacity 1s var(--ease), translate 1.3s var(--ease); }
+.hero:not(.is-pronto) .hero__colinas { translate: 0 40px; }
+.hero:not(.is-pronto) .hero__app { opacity: 0; translate: 0 70px; }
+
+@media (max-width: 760px) {
+  .hero__conteudo { padding-top: 96px; }
+  .hero__titulo { font-size: clamp(34px, 10.4vw, 46px); }
+  .hero__sub { font-size: 15.5px; }
+  .hero__botoes .btn { height: 46px; padding: 0 16px; font-size: 15px; }
+  .hero__app { margin-top: 30px; }
+  .hero__prova { font-size: 19px; gap: 2px 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero:not(.is-pronto) .hero__colinas, .hero:not(.is-pronto) .hero__app { translate: none; opacity: 1; }
+}
+
+/* ---------- a ficha (o "painel" do topo) ---------- */
+.ficha {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr auto;
+  grid-template-areas: 'marca topo' 'abas corpo' '. corpo' 'selo corpo';
+  background: #fff;
+  border-radius: var(--r-app);
+  box-shadow: var(--sombra-app);
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 1.35;
+}
+.ficha::before { content: ''; grid-column: 1; grid-row: 1 / -1; background: #fafaf7; border-right: 1px solid var(--fio); }
+.ficha__marca { grid-area: marca; padding: 14px 18px 6px; }
+.ficha__marca img { height: 46px; width: auto; }
+.ficha__topo { grid-area: topo; display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 54px; padding: 0 18px 0 22px; border-bottom: 1px solid var(--fio); }
+.ficha__titulo { font-weight: 500; }
+.ficha__local { display: inline-flex; align-items: center; gap: 6px; color: var(--tinta-3); font-size: 13px; }
+.ficha__local .ico { width: 15px; height: 15px; }
+.ficha__abas { grid-area: abas; display: grid; gap: 2px; align-content: start; padding: 12px; }
+.ficha__abas button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 10px;
+  color: #4d544e;
+  text-align: left;
+  transition: background-color var(--t-micro) var(--ease), color var(--t-micro) var(--ease);
+}
+.ficha__abas button small { color: var(--tinta-3); font-size: 12px; }
+.ficha__abas button[aria-selected='true'] { background: var(--verde-100); color: var(--verde-900); font-weight: 500; }
+@media (hover: hover) {
+  :where(html:not(.is-scrolling)) .ficha__abas button:not([aria-selected='true']):hover { background: rgba(17, 21, 17, 0.045); }
+}
+.ficha__abas button:focus-visible { outline-offset: -2px; border-radius: 10px; }
+.ficha__selo { grid-area: selo; position: relative; display: flex; gap: 10px; margin: 12px; padding: 10px 12px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1px var(--fio); font-size: 12px; color: var(--tinta-3); }
+.ficha__selo b { color: var(--tinta); font-weight: 500; }
+.pulso { position: relative; flex: none; width: 8px; height: 8px; margin-top: 4px; border-radius: 50%; background: var(--verde-500); }
+.pulso::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--verde-500); animation: pulso 2.6s var(--ease) infinite; }
+@keyframes pulso { 0% { transform: scale(1); opacity: 0.55; } 70%, 100% { transform: scale(2.8); opacity: 0; } }
+
+.ficha__corpo { grid-area: corpo; padding: 20px 22px 22px; }
+.ficha__formato { color: var(--verde-700); font-size: 13px; font-weight: 500; }
+.ficha__nome { margin: 2px 0 16px; font-family: var(--serifa); font-weight: 400; font-size: 28px; letter-spacing: -0.025em; line-height: 1.1; }
+.ficha__specs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 18px 0 16px; }
+.ficha__specs div { padding: 12px 14px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--fio); }
+.ficha__specs dt { display: flex; align-items: center; gap: 6px; color: var(--tinta-3); font-size: 12.5px; }
+.ficha__specs dt .ico { width: 15px; height: 15px; color: var(--verde-500); }
+.ficha__specs dd { margin: 4px 0 0; font-weight: 500; font-size: 14.5px; }
+
+/* a ficha troca de layout pela largura dela (celular e tablet em pé) */
+@container (max-width: 620px) {
+  .ficha { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: 'topo' 'abas' 'corpo'; }
+  .ficha::before, .ficha__marca, .ficha__selo, .ficha__local { display: none; }
+  .ficha__topo { height: 48px; padding: 0 16px; }
+  .ficha__abas { grid-auto-flow: column; grid-auto-columns: 1fr; padding: 10px 12px 0; }
+  .ficha__abas button { justify-content: center; }
+  .ficha__abas button small { display: none; }
+  .ficha__corpo { padding: 16px; }
+  .ficha__nome { font-size: 24px; margin-bottom: 12px; }
+  .ficha__specs { grid-template-columns: 1fr 1fr; }
+  .ficha__specs div:last-child { grid-column: 1 / -1; }
+}

@@ -1,0 +1,51 @@
+.pedido {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(28px, 5vw, 80px);
+  padding: clamp(28px, 5vw, 72px);
+  background: var(--papel);
+  box-shadow: inset 0 0 0 1px var(--fio);
+}
+.pedido__lado .lead { margin-top: 18px; max-width: 26em; }
+
+.lista { margin-top: 32px; padding: 18px 20px; border-radius: var(--r-dentro); background: #fff; box-shadow: inset 0 0 0 1px var(--fio); }
+.lista__titulo { display: flex; align-items: center; gap: 8px; font-weight: 500; }
+.lista__titulo span { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: var(--verde-100); color: var(--verde-900); font-size: 12.5px; }
+.lista ul:not(:empty) { margin-top: 10px; }
+.lista li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--fio); font-size: 14.5px; animation: chega 0.6s var(--ease); }
+.lista li small { display: block; color: var(--tinta-3); font-size: 13px; }
+.lista li button { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%; color: var(--tinta-3); transition: background-color var(--t-micro) var(--ease), color var(--t-micro) var(--ease); }
+.lista li button:hover { background: var(--erro-100); color: var(--erro); }
+.lista__vazia { margin-top: 8px; color: var(--tinta-3); font-size: 14px; }
+.lista__vazia a { color: var(--verde-700); text-decoration: underline; text-underline-offset: 3px; }
+@keyframes chega { from { opacity: 0; transform: translateY(8px); } }
+
+.form__grade { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.campo { display: grid; gap: 6px; font-size: 13.5px; color: var(--tinta-2); }
+.campo--largo { grid-column: 1 / -1; }
+.campo input, .campo textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px rgba(17, 21, 17, 0.16);
+  color: var(--tinta);
+  font-size: 16px; /* 16px: o iOS não dá zoom no foco */
+  outline: 0;
+  resize: vertical;
+  transition: box-shadow var(--t-micro) var(--ease);
+}
+.campo input:focus, .campo textarea:focus { box-shadow: inset 0 0 0 2px var(--verde-700); }
+.campo.is-erro input, .campo.is-erro textarea { box-shadow: inset 0 0 0 2px var(--erro); }
+.campo__erro { color: var(--erro); font-size: 12.5px; }
+.form__botoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.form__botoes .btn { flex: 1 1 220px; height: 52px; }
+
+@media (max-width: 900px) {
+  .pedido { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .form__grade { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,74 @@
+<header class="hero" id="topo" data-hero data-hero-card>
+  <div class="hero__ceu" data-camada="ceu" aria-hidden="true">
+    <picture>
+      <source media="(max-width: 760px), (orientation: portrait) and (max-width: 1100px)" srcset="/img/hero-ceu-celular.webp">
+      <img src="/img/hero-ceu-1600.webp" srcset="/img/hero-ceu-1600.webp 1600w, /img/hero-ceu.webp 2400w" sizes="100vw" alt="" fetchpriority="high" decoding="async">
+    </picture>
+  </div>
+
+  <div class="hero__conteudo">
+    <a class="hero__chip" href="#como">
+      <b>Fábrica</b> Entrega em todo o Brasil
+      <svg class="ico"><use href="#i-seta"/></svg>
+    </a>
+    <h1 class="hero__titulo"><span>Papel impermeável</span> <span>direto da fábrica.</span></h1>
+    <p class="hero__sub">Resmas e bobinas para a sua produção. Escolha a gramatura, monte o pedido e fale com a gente pelo WhatsApp.</p>
+    <div class="hero__botoes">
+      <a class="btn btn--escuro" href="#catalogo">Ver catálogo
+        <span class="seta"><svg class="ico"><use href="#i-seta"/></svg><svg class="ico"><use href="#i-seta"/></svg></span>
+      </a>
+      <a class="btn btn--claro" data-whats href="https://wa.me/5511914283589" target="_blank" rel="noopener">
+        <svg class="ico"><use href="#i-whats"/></svg> Pedir no WhatsApp
+      </a>
+    </div>
+
+    <div class="hero__app" data-hero-app>
+      <div class="ficha" data-ficha>
+        <div class="ficha__marca"><img src="/img/logo.png" alt="" width="420" height="206"></div>
+        <div class="ficha__topo">
+          <span class="ficha__titulo">Ficha técnica</span>
+          <span class="ficha__local"><svg class="ico"><use href="#i-local"/></svg> Santana de Parnaíba – SP</span>
+        </div>
+        <div class="ficha__abas" role="tablist" aria-label="Produtos" data-abas></div>
+        <div class="ficha__selo">
+          <span class="pulso" aria-hidden="true"></span>
+          <span><b>Atendemos todo o Brasil</b><br>Prazo sob consulta</span>
+        </div>
+        <div class="ficha__corpo" data-pedido role="tabpanel">
+          <p class="ficha__formato" data-f="formato">Resma</p>
+          <h2 class="ficha__nome" data-f="nome">Papel impermeável em resma</h2>
+          <p class="rotulo">Gramatura</p>
+          <div class="chips" data-f="gramaturas" data-crista></div>
+          <dl class="ficha__specs">
+            <div><dt><svg class="ico"><use href="#i-palete"/></svg> Pedido mínimo</dt><dd data-f="minimo">100 pacotes (1 palete)</dd></div>
+            <div><dt><svg class="ico"><use href="#i-relogio"/></svg> Prazo médio</dt><dd>15 dias após a confirmação</dd></div>
+            <div><dt><svg class="ico"><use href="#i-caminhao"/></svg> Entrega</dt><dd>Todo o Brasil</dd></div>
+          </dl>
+          <div class="qtd">
+            <label class="qtd__campo">
+              <span class="rotulo">Quantidade</span>
+              <span class="qtd__caixa"><input type="number" inputmode="numeric" min="1" step="1" data-qtd><span data-f="unidade">pacotes</span></span>
+            </label>
+            <button class="btn btn--escuro qtd__add" type="button" data-add>
+              <svg class="ico"><use href="#i-mais"/></svg> Adicionar ao orçamento
+            </button>
+          </div>
+          <p class="aviso" data-aviso aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero__colinas" data-camada="colinas" aria-hidden="true">
+    <picture>
+      <source media="(max-width: 760px), (orientation: portrait) and (max-width: 1100px)" srcset="/img/hero-colinas-celular.webp">
+      <img src="/img/hero-colinas-1600.webp" srcset="/img/hero-colinas-1600.webp 1600w, /img/hero-colinas.webp 2400w" sizes="100vw" alt="" decoding="async">
+    </picture>
+  </div>
+
+  <ul class="hero__prova" data-prova>
+    <li>Resmas e bobinas</li>
+    <li>Entrega em todo o Brasil</li>
+    <li>Indústria em Santana de Parnaíba</li>
+  </ul>
+</header>

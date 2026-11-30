@@ -1,0 +1,45 @@
+.como { padding: clamp(48px, 8vh, 96px) 0; }
+.como__cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--margem); padding: 0 var(--margem); list-style: none; }
+.passo {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  min-height: clamp(380px, 52vh, 500px);
+  padding: clamp(20px, 2vw, 28px);
+  border-radius: var(--r-card);
+  transition-delay: calc(var(--i, 0) * 0.12s);
+}
+.passo--1 { background: var(--verde-100); --i: 0; }
+.passo--2 { background: #e4eef6; --i: 1; }
+.passo--3 { background: var(--verde-700); color: #fff; --i: 2; }
+.passo__widget {
+  display: grid;
+  gap: 10px;
+  padding: 16px 18px;
+  border-radius: var(--r-dentro);
+  background: rgba(255, 255, 255, 0.74);
+  color: var(--tinta);
+  box-shadow: 0 18px 40px -26px rgba(17, 30, 10, 0.35);
+}
+.passo--3 .passo__widget { background: rgba(255, 255, 255, 0.14); color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2); }
+.passo__mini { display: flex; align-items: center; gap: 6px; font-size: 13px; opacity: 0.75; }
+.passo__mini .ico { width: 16px; height: 16px; }
+.passo__linha { display: flex; gap: 6px; }
+.passo__balao { justify-self: end; max-width: 92%; border-radius: var(--r-dentro) var(--r-dentro) 6px var(--r-dentro); background: #dcf3d5; font-size: 14.5px; }
+.passo__hora { justify-self: end; font-size: 12px; color: #3f8fd1; }
+.passo__grande { font-family: var(--serifa); font-size: 44px; letter-spacing: -0.03em; line-height: 1; }
+.passo__n { font-size: 13px; opacity: 0.6; }
+.passo h3 { margin: 8px 0 6px; font-family: var(--serifa); font-weight: 400; font-size: var(--t-card); letter-spacing: -0.028em; line-height: 1.08; }
+.passo p { max-width: 24em; font-size: 15px; opacity: 0.8; }
+
+.condicoes { display: grid; grid-template-columns: repeat(4, 1fr); margin: clamp(40px, 6vw, 72px) var(--respiro) 0; border-top: 1px solid var(--fio); }
+.condicoes div { padding: 18px 20px 0 0; }
+.condicoes dt { color: var(--tinta-3); font-size: 13px; }
+.condicoes dd { margin: 4px 0 0; font-size: 17px; text-wrap: balance; }
+
+@media (max-width: 900px) {
+  .como__cards { grid-template-columns: 1fr; }
+  .passo { min-height: 0; gap: 28px; }
+  .condicoes { grid-template-columns: 1fr 1fr; gap: 0 16px; }
+}

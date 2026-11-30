@@ -1,0 +1,32 @@
+<section class="pedido card" id="pedido" aria-labelledby="pedido-titulo">
+  <div class="pedido__lado">
+    <h2 class="titulo entra-linhas" id="pedido-titulo">
+      <span class="linha"><span>Peça seu</span></span>
+      <span class="linha"><span>orçamento.</span></span>
+    </h2>
+    <p class="lead entra">Confira os itens, preencha os dados da empresa e envie. O WhatsApp abre com a mensagem pronta.</p>
+
+    <div class="lista entra">
+      <p class="lista__titulo">Itens do orçamento <span class="num" data-conta-lista>0</span></p>
+      <ul data-lista></ul>
+      <p class="lista__vazia" data-vazia>Nenhum item ainda. <a href="#catalogo">Escolha no catálogo</a> ou descreva o pedido nas observações.</p>
+    </div>
+  </div>
+
+  <form class="form entra" data-form novalidate>
+    <div class="form__grade">
+      <label class="campo"><span>Nome *</span><input name="nome" autocomplete="name" required></label>
+      <label class="campo"><span>Empresa *</span><input name="empresa" autocomplete="organization" required></label>
+      <label class="campo"><span>CNPJ</span><input name="cnpj" inputmode="numeric" placeholder="00.000.000/0000-00"></label>
+      <label class="campo"><span>Cidade / UF da entrega *</span><input name="cidade" autocomplete="address-level2" placeholder="Ex.: Campinas / SP" required></label>
+      <label class="campo"><span>Telefone / WhatsApp *</span><input name="telefone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(11) 90000-0000" required></label>
+      <label class="campo"><span>E-mail</span><input name="email" type="email" autocomplete="email"></label>
+      <label class="campo campo--largo"><span>Observações</span><textarea name="mensagem" rows="3" placeholder="Medidas, aplicação do papel, frequência de compra..."></textarea></label>
+    </div>
+    <div class="form__botoes">
+      <button class="btn btn--whats" type="submit" data-via="whats"><svg class="ico"><use href="#i-whats"/></svg> Enviar pelo WhatsApp</button>
+      <button class="btn btn--claro" type="submit" data-via="email"><svg class="ico"><use href="#i-email"/></svg> Enviar por e-mail</button>
+    </div>
+    <p class="aviso" data-form-aviso aria-live="polite"></p>
+  </form>
+</section>

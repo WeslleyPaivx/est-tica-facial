@@ -1,0 +1,49 @@
+:root {
+  /* superfícies e texto */
+  --pagina: #eceee9;
+  --papel: #f6f6f2;
+  --branco: #fff;
+  --tinta: #111511;
+  --tinta-2: #565d57;
+  --tinta-3: #8a918b;
+  --fio: rgba(17, 21, 17, 0.09);
+
+  /* verde da marca (tirado da logo: #69754f) */
+  --verde-900: #2c3321;
+  --verde-700: #4b5636;
+  --verde-500: #69754f;
+  --verde-200: #d6dcc6;
+  --verde-100: #ecefe3;
+  --erro: #b8402f;
+  --erro-100: #fbe6e3;
+  --whats: #1f8a4c;
+
+  /* vidro */
+  --vidro-claro: rgba(246, 246, 242, 0.76);
+  --vidro-escuro: rgba(36, 44, 24, 0.42);
+  --vidro-blur: blur(22px) saturate(1.35);
+
+  /* tipos */
+  --serifa: 'Newsreader Variable', Georgia, serif;
+  --sans: 'Geist Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --t-hero: clamp(40px, min(5.3vw, 8.9vh), 96px);
+  --t-titulo: clamp(32px, 3.75vw, 60px);
+  --t-card: clamp(24px, 2.05vw, 32px);
+
+  /* grade */
+  --margem: 8px;
+  --respiro: clamp(20px, 3.3vw, 48px);
+  --r-card: 28px;
+  --r-dentro: 20px;
+  --r-app: 16px;
+  --sombra-app: 0 30px 60px -30px rgba(17, 30, 10, 0.35), 0 0 0 1px rgba(17, 21, 17, 0.05);
+
+  /* movimento */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+  --t-micro: 0.32s;
+}
+
+@media (max-width: 760px) {
+  :root { --margem: 6px; --r-card: 22px; }
+}

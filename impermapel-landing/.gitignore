@@ -1,0 +1,4 @@
+node_modules/
+dist/
+# pacote comprado da Profitize (licença: não publicar); baixe de novo pelo MCP se precisar
+arquivos/

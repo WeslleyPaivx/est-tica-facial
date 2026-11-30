@@ -1,0 +1,30 @@
+/* controles do pedido, iguais na ficha do topo e nos cards do catálogo */
+.rotulo { display: block; color: var(--tinta-3); font-size: 12.5px; margin-bottom: 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px rgba(17, 21, 17, 0.14);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  transition: background-color var(--t-micro) var(--ease), color var(--t-micro) var(--ease), box-shadow var(--t-micro) var(--ease), transform var(--t-micro) var(--ease);
+}
+.chip:active { transform: scale(0.95); }
+.chip[aria-pressed='true'] { background: var(--verde-700); color: #fff; box-shadow: none; }
+.chip--vazio { display: inline-flex; align-items: center; color: var(--tinta-3); box-shadow: inset 0 0 0 1px var(--fio); cursor: default; }
+@media (hover: hover) {
+  :where(html:not(.is-scrolling)) .chip:not([aria-pressed='true']):not(.chip--vazio):hover { background: var(--verde-100); }
+}
+
+.qtd { display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap; }
+.qtd__campo { flex: 1 1 180px; }
+.qtd__caixa { display: flex; align-items: center; height: 48px; padding: 0 16px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px rgba(17, 21, 17, 0.16); color: var(--tinta-3); transition: box-shadow var(--t-micro) var(--ease); }
+.qtd__caixa:focus-within { box-shadow: inset 0 0 0 2px var(--verde-700); }
+.qtd__caixa input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: none; color: var(--tinta); font-size: 16px; font-variant-numeric: tabular-nums; }
+.qtd__add { flex: 1 1 auto; }
+.aviso { min-height: 1.4em; margin-top: 10px; font-size: 13.5px; color: var(--verde-700); }
+.aviso.is-erro { color: var(--erro); }
+.aviso a { text-decoration: underline; text-underline-offset: 3px; }
+.treme { animation: treme 0.4s var(--ease); }
+@keyframes treme { 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
