@@ -6,10 +6,19 @@
 .secao-topo .lead { max-width: 30em; }
 
 .catalogo { padding-bottom: clamp(48px, 8vh, 96px); }
-.catalogo__grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: var(--margem); padding: 0 var(--margem); }
+.catalogo__grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: var(--margem); padding: 0 var(--margem); }
 .produto { padding: clamp(22px, 2.6vw, 36px); border-radius: var(--r-card); background: var(--papel); box-shadow: inset 0 0 0 1px var(--fio); }
 .produto__formato { display: inline-block; padding: 4px 12px; border-radius: 999px; background: var(--verde-100); color: var(--verde-900); font-size: 13px; font-weight: 500; }
-.produto__nome { margin: 14px 0 20px; font-family: var(--serifa); font-weight: 400; font-size: var(--t-card); letter-spacing: -0.028em; line-height: 1.08; }
+.produto__nome { margin: 14px 0 6px; font-family: var(--serifa); font-weight: 400; font-size: var(--t-card); letter-spacing: -0.028em; line-height: 1.08; }
+.produto__tambem { color: var(--tinta-2); font-size: 14px; }
+
+.servicos { margin-top: clamp(40px, 6vw, 72px); }
+.servicos__titulo { padding: 0 var(--respiro); margin-bottom: 16px; font-family: var(--serifa); font-weight: 400; font-size: var(--t-card); letter-spacing: -0.028em; }
+.servicos__grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: var(--margem); padding: 0 var(--margem); }
+.servico { display: grid; justify-items: start; gap: 12px; padding: clamp(22px, 2.6vw, 36px); border-radius: var(--r-card); background: var(--verde-100); }
+.servico h3 { font-family: var(--serifa); font-weight: 400; font-size: 26px; letter-spacing: -0.025em; }
+.servico p { max-width: 30em; color: var(--tinta-2); }
+.servico .aviso { margin: 0; }
 .produto__specs { display: grid; margin: 20px 0 22px; border-top: 1px solid var(--fio); }
 .produto__specs div { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--fio); font-size: 14.5px; }
 .produto__specs dt { color: var(--tinta-2); }

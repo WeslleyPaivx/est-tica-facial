@@ -4,15 +4,19 @@
 const n = v => Number(v).toLocaleString('pt-BR');
 const digitos = s => String(s ?? '').replace(/\D/g, '');
 
-export function erroQuantidade(produto, qtd) {
+/** o mínimo é do formato: resma em pacotes, bobina em kg */
+export function erroQuantidade(formato, qtd) {
   const q = Number(qtd);
   if (!Number.isFinite(q) || q <= 0) return 'Informe a quantidade.';
-  if (q < produto.minimo) return `Pedido mínimo: ${produto.minimoTexto}.`;
+  if (q < formato.minimo) return `Pedido mínimo: ${formato.minimoTexto}.`;
   return null;
 }
 
-export const linhaItem = ({ produto, gramatura, qtd }) =>
-  `• ${produto.nome} · ${gramatura ? `${gramatura} g/m²` : 'gramatura a definir'} · ${n(qtd)} ${produto.unidade}`;
+/** item de papel { produto, gramatura, formato, medida, qtd } ou de serviço { servico } */
+export const linhaItem = ({ servico, produto, gramatura, formato, medida, qtd }) =>
+  servico
+    ? `• Serviço: ${servico.nome} (detalhes a combinar)`
+    : `• ${produto.nome} · ${gramatura ? `${gramatura} g/m²` : 'gramatura a definir'} · ${formato.nome}${medida ? ` ${medida}` : ''} · ${n(qtd)} ${formato.unidade}`;
 
 /** devolve { campo: mensagem } só com os campos com erro */
 export function errosContato(d, temItens) {
@@ -24,7 +28,7 @@ export function errosContato(d, temItens) {
   if (tel.length < 10 || tel.length > 13) e.telefone = 'Confira o telefone com DDD.';
   if (d.cnpj && digitos(d.cnpj).length !== 14) e.cnpj = 'O CNPJ tem 14 números.';
   if (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) e.email = 'Confira o e-mail.';
-  if (!temItens && String(d.mensagem ?? '').trim().length < 3) e.mensagem = 'Adicione um papel do catálogo ou descreva o pedido aqui.';
+  if (!temItens && String(d.mensagem ?? '').trim().length < 3) e.mensagem = 'Adicione um item do catálogo ou descreva o pedido aqui.';
   return e;
 }
 

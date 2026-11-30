@@ -1,12 +1,11 @@
-// A ficha do topo, os cards do catálogo, a lista de orçamento e o formulário.
+// A ficha do topo, os cards do catálogo e dos serviços, a lista de orçamento e o formulário.
 // Texto vindo de quem preenche só entra no DOM por textContent (nunca innerHTML).
-import { PRODUTOS, WHATSAPP_PEDIDOS, EMAIL_PEDIDOS } from './dados.js';
-import { erroQuantidade, errosContato, linkEmail, linkWhatsApp, mensagem } from './pedido.js';
+import { FORMATOS, PRODUTOS, SERVICOS, WHATSAPP_PEDIDOS, EMAIL_PEDIDOS } from './dados.js';
+import { erroQuantidade, errosContato, linhaItem, linkEmail, linkWhatsApp, mensagem } from './pedido.js';
 
 const itens = [];
 const $ = (sel, raiz = document) => raiz.querySelector(sel);
 const $$ = (sel, raiz = document) => [...raiz.querySelectorAll(sel)];
-const n = v => Number(v).toLocaleString('pt-BR');
 
 function el(tag, attrs = {}, ...filhos) {
   const e = document.createElement(tag);
@@ -22,61 +21,94 @@ const icone = id => {
 };
 const treme = alvo => { alvo.classList.remove('treme'); void alvo.offsetWidth; alvo.classList.add('treme'); };
 
-/** liga chips de gramatura, quantidade e "Adicionar" dentro de raiz para o produto dado */
+/** chips de escolha única; chama escolhe(valor) no clique e já marca o primeiro */
+function chips(caixa, opcoes, rotuloDe, escolhe) {
+  caixa.replaceChildren(
+    ...opcoes.map((o, i) => {
+      const b = el('button', { type: 'button', class: 'chip', 'aria-pressed': String(i === 0) }, rotuloDe(o));
+      b.addEventListener('click', () => {
+        $$('.chip', caixa).forEach(c => c.setAttribute('aria-pressed', String(c === b)));
+        escolhe(o);
+      });
+      return b;
+    }),
+  );
+  escolhe(opcoes[0]);
+}
+
+/** os controles do pedido (gramatura, formato, medida, quantidade), iguais na ficha do topo e nos cards */
+function controles() {
+  return [
+    el('span', { class: 'rotulo' }, 'Gramatura'),
+    el('div', { class: 'chips', 'data-f': 'gramaturas' }),
+    el('span', { class: 'rotulo rotulo--entre' }, 'Formato'),
+    el('div', { class: 'chips', 'data-f': 'formatos' }),
+    el('div', { 'data-medidas': '' }, el('span', { class: 'rotulo rotulo--entre' }, 'Medida'), el('div', { class: 'chips', 'data-f': 'medidas' })),
+    el('div', { class: 'qtd' },
+      el('label', { class: 'qtd__campo' },
+        el('span', { class: 'rotulo' }, 'Quantidade'),
+        el('span', { class: 'qtd__caixa' }, el('input', { type: 'number', inputmode: 'numeric', step: '1', 'data-qtd': '' }), el('span', { 'data-f': 'unidade' })),
+      ),
+      el('button', { type: 'button', class: 'btn btn--escuro qtd__add', 'data-add': '' }, icone('mais'), 'Adicionar ao orçamento'),
+    ),
+    el('p', { class: 'aviso', 'data-aviso': '', 'aria-live': 'polite' }),
+  ];
+}
+
+/** liga os controles dentro de raiz para o produto dado */
 function montaControle(raiz, produto) {
-  const chips = $('[data-f="gramaturas"]', raiz);
   const qtd = $('[data-qtd]', raiz);
   const aviso = $('[data-aviso]', raiz);
-  let gramatura = null;
-
-  chips.replaceChildren(
-    ...(produto.gramaturas.length
-      ? produto.gramaturas.map((g, i) => {
-          const b = el('button', { type: 'button', class: 'chip', 'aria-pressed': String(i === 0) }, `${g} g/m²`);
-          b.addEventListener('click', () => {
-            gramatura = g;
-            $$('.chip', chips).forEach(c => c.setAttribute('aria-pressed', String(c === b)));
-          });
-          return b;
-        })
-      : [el('span', { class: 'chip chip--vazio' }, '[preencher] g/m²')]),
-  );
-  gramatura = produto.gramaturas[0] ?? null;
-  qtd.value = produto.minimo;
-  qtd.min = produto.minimo;
-  $('[data-f="unidade"]', raiz).textContent = produto.unidade;
+  const minimo = $('[data-f="minimo"]', raiz);
+  let gramatura = null, formato = null, medida = null;
   aviso.textContent = '';
   aviso.classList.remove('is-erro');
 
+  if (produto.gramaturas.length) chips($('[data-f="gramaturas"]', raiz), produto.gramaturas, g => `${g} g/m²`, g => { gramatura = g; });
+  else $('[data-f="gramaturas"]', raiz).replaceChildren(el('span', { class: 'chip chip--vazio' }, 'Sob consulta'));
+
+  chips($('[data-f="formatos"]', raiz), FORMATOS, f => f.nome, f => {
+    formato = f;
+    qtd.value = f.minimo;
+    qtd.min = f.minimo;
+    $('[data-f="unidade"]', raiz).textContent = f.unidade;
+    if (minimo) minimo.textContent = f.minimoTexto;
+    $('[data-medidas]', raiz).hidden = !f.medidas.length;
+    medida = null;
+    if (f.medidas.length) chips($('[data-f="medidas"]', raiz), f.medidas, m => m, m => { medida = m; });
+  });
+
   $('[data-add]', raiz).onclick = () => {
-    const erro = erroQuantidade(produto, qtd.value);
+    const erro = erroQuantidade(formato, qtd.value);
     if (erro) {
       aviso.textContent = erro;
       aviso.classList.add('is-erro');
       treme(qtd.closest('.qtd__caixa'));
       return;
     }
-    adiciona({ produto, gramatura, qtd: Number(qtd.value) });
+    adiciona({ produto, gramatura, formato, medida, qtd: Number(qtd.value) });
     aviso.classList.remove('is-erro');
     aviso.replaceChildren('Adicionado ao orçamento. ', el('a', { href: '#pedido' }, 'Ver orçamento'));
   };
 }
+
+const resumoGramaturas = p => (p.gramaturas.length ? `${p.gramaturas.join(' · ')} g/m²` : 'Gramatura sob consulta');
 
 function ficha() {
   const raiz = $('[data-ficha]');
   if (!raiz) return;
   const abas = $('[data-abas]', raiz);
   const corpo = $('[data-pedido]', raiz);
+  $('[data-controles]', corpo).replaceChildren(...controles());
   const mostra = p => {
-    $('[data-f="formato"]', corpo).textContent = p.formato;
+    $('[data-f="tambem"]', corpo).textContent = p.tambem ?? resumoGramaturas(p);
     $('[data-f="nome"]', corpo).textContent = p.nome;
-    $('[data-f="minimo"]', corpo).textContent = p.minimoTexto;
     $$('button', abas).forEach(b => b.setAttribute('aria-selected', String(b.dataset.id === p.id)));
     montaControle(corpo, p);
   };
   abas.replaceChildren(
     ...PRODUTOS.map(p => {
-      const b = el('button', { type: 'button', role: 'tab', 'data-id': p.id }, p.formato, el('small', {}, `mín. ${p.minimoTexto.split(' (')[0]}`));
+      const b = el('button', { type: 'button', role: 'tab', 'data-id': p.id }, p.curto, el('small', {}, p.gramaturas.length ? `${p.gramaturas.join(' · ')} g` : 'sob consulta'));
       b.addEventListener('click', () => mostra(p));
       return b;
     }),
@@ -87,39 +119,45 @@ function ficha() {
 function catalogo() {
   const grade = $('[data-catalogo]');
   if (!grade) return;
+  const spec = (rotulo, valor) => el('div', {}, el('dt', {}, rotulo), el('dd', {}, valor));
   for (const p of PRODUTOS) {
-    const spec = (rotulo, valor) => el('div', {}, el('dt', {}, rotulo), el('dd', {}, valor));
     const card = el(
       'article',
       { class: 'produto entra', id: `produto-${p.id}` },
-      el('span', { class: 'produto__formato' }, p.formato),
+      el('span', { class: 'produto__formato' }, resumoGramaturas(p)),
       el('h3', { class: 'produto__nome' }, p.nome),
-      el('span', { class: 'rotulo' }, 'Gramatura'),
-      el('div', { class: 'chips', 'data-f': 'gramaturas' }),
+      ...(p.tambem ? [el('p', { class: 'produto__tambem' }, p.tambem)] : []),
       el('dl', { class: 'produto__specs' },
-        spec('Medidas', p.medidas),
-        spec('Aplicações', p.usos),
-        spec('Pedido mínimo', p.minimoTexto),
+        spec('Formatos', 'Resma ou bobina'),
+        spec('Pedido mínimo', el('span', { 'data-f': 'minimo' })),
         spec('Prazo médio', '15 dias após a confirmação'),
       ),
-      el('div', { class: 'qtd' },
-        el('label', { class: 'qtd__campo' },
-          el('span', { class: 'rotulo' }, `Quantidade (${p.unidade})`),
-          el('span', { class: 'qtd__caixa' }, el('input', { type: 'number', inputmode: 'numeric', step: '1', 'data-qtd': '' }), el('span', { 'data-f': 'unidade' })),
-        ),
-        el('button', { type: 'button', class: 'btn btn--escuro qtd__add', 'data-add': '' }, icone('mais'), 'Adicionar ao orçamento'),
-      ),
-      el('p', { class: 'aviso', 'data-aviso': '', 'aria-live': 'polite' }),
+      ...controles(),
     );
     grade.append(card);
     montaControle(card, p);
   }
 }
 
+function servicos() {
+  const caixa = $('[data-servicos]');
+  if (!caixa) return;
+  for (const s of SERVICOS) {
+    const aviso = el('p', { class: 'aviso', 'aria-live': 'polite' });
+    const botao = el('button', { type: 'button', class: 'btn btn--claro' }, icone('mais'), 'Incluir no orçamento');
+    botao.addEventListener('click', () => {
+      adiciona({ servico: s });
+      aviso.replaceChildren('Incluído no orçamento. ', el('a', { href: '#pedido' }, 'Ver orçamento'));
+    });
+    caixa.append(el('article', { class: 'servico entra' }, el('h3', {}, s.nome), el('p', {}, s.texto), botao, aviso));
+  }
+}
+
+// o mesmo papel (gramatura, formato e medida iguais) soma na linha que já existe; serviço entra uma vez
+const chave = i => (i.servico ? `s:${i.servico.id}` : `${i.produto.id}|${i.gramatura}|${i.formato.id}|${i.medida}`);
 function adiciona(item) {
-  // o mesmo papel na mesma gramatura soma na linha que já existe
-  const igual = itens.find(i => i.produto.id === item.produto.id && i.gramatura === item.gramatura);
-  if (igual) igual.qtd += item.qtd;
+  const igual = itens.find(i => chave(i) === chave(item));
+  if (igual) { if (!item.servico) igual.qtd += item.qtd; }
   else itens.push(item);
   desenhaLista();
 }
@@ -128,12 +166,12 @@ function desenhaLista() {
   const lista = $('[data-lista]');
   lista.replaceChildren(
     ...itens.map((it, i) => {
-      const tirar = el('button', { type: 'button', 'aria-label': `Tirar ${it.produto.nome} do orçamento` }, icone('x'));
+      const nome = it.servico ? it.servico.nome : it.produto.nome;
+      const tirar = el('button', { type: 'button', 'aria-label': `Tirar ${nome} do orçamento` }, icone('x'));
       tirar.addEventListener('click', () => { itens.splice(i, 1); desenhaLista(); });
-      return el('li', {},
-        el('span', {}, it.produto.nome, el('small', { class: 'num' }, `${it.gramatura ? `${it.gramatura} g/m²` : 'Gramatura a definir'} · ${n(it.qtd)} ${it.produto.unidade}`)),
-        tirar,
-      );
+      // o detalhe é a linha da mensagem sem o nome do item
+      const detalhe = it.servico ? 'Serviço · detalhes a combinar' : linhaItem(it).replace(`• ${nome} · `, '');
+      return el('li', {}, el('span', {}, nome, el('small', { class: 'num' }, detalhe)), tirar);
     }),
   );
   $('[data-vazia]').hidden = itens.length > 0;
@@ -184,6 +222,7 @@ function formulario() {
 export function orcamento() {
   ficha();
   catalogo();
+  servicos();
   formulario();
   desenhaLista();
 }

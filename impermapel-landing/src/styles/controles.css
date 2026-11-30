@@ -1,5 +1,7 @@
 /* controles do pedido, iguais na ficha do topo e nos cards do catálogo */
 .rotulo { display: block; color: var(--tinta-3); font-size: 12.5px; margin-bottom: 8px; }
+.rotulo--entre { margin-top: 14px; }
+.chips + .qtd, [data-medidas] + .qtd { margin-top: 18px; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chip {
   height: 34px;

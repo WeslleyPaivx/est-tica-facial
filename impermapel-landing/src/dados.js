@@ -1,5 +1,5 @@
 // Tudo o que a página mostra sobre a empresa e o catálogo sai daqui. Para mudar um papel, uma gramatura ou um
-// telefone, edite só este arquivo. O que ainda não foi informado está como '[preencher]'.
+// telefone, edite só este arquivo.
 
 export const EMPRESA = {
   nome: 'Impermapel',
@@ -19,32 +19,32 @@ export const EMPRESA = {
 export const WHATSAPP_PEDIDOS = '5511915722244';
 export const EMAIL_PEDIDOS = EMPRESA.emails[0];
 
-/**
- * Catálogo. Cada item vira um card no site e uma opção na ficha do topo.
- * - gramaturas: números em g/m², ex. [40, 50, 60]. Vazio = mostra [preencher] e o pedido sai "a definir".
- * - unidade e minimo: a quantidade do pedido e o pedido mínimo, na mesma unidade.
- */
-export const PRODUTOS = [
+/** Como o papel sai da fábrica. A quantidade e o pedido mínimo são na unidade do formato. */
+export const FORMATOS = [
   {
     id: 'resma',
-    formato: 'Resma',
-    nome: 'Papel resistente à água em resma',
-    gramaturas: [],
-    medidas: '[preencher]',
-    usos: '[preencher]',
+    nome: 'Resma',
     unidade: 'pacotes',
     minimo: 100,
     minimoTexto: '100 pacotes (1 palete)',
+    medidas: ['50 × 70 cm (400 folhas)', '25 × 35 cm', '70 × 100 cm', 'Outro formato (sob consulta)'],
   },
-  {
-    id: 'bobina',
-    formato: 'Bobina',
-    nome: 'Papel resistente à água em bobina',
-    gramaturas: [],
-    medidas: '[preencher]',
-    usos: '[preencher]',
-    unidade: 'kg',
-    minimo: 1000,
-    minimoTexto: '1.000 kg',
-  },
+  { id: 'bobina', nome: 'Bobina', unidade: 'kg', minimo: 1000, minimoTexto: '1.000 kg', medidas: [] },
+];
+
+/**
+ * Catálogo. Cada papel vira um card no site e uma aba na ficha do topo.
+ * - gramaturas: números em g/m². Vazio = "sob consulta" e o pedido sai com a gramatura a definir.
+ * - tambem: outros nomes pelos quais o cliente conhece o papel (opcional).
+ */
+export const PRODUTOS = [
+  { id: 'manteiga', nome: 'Papel manteiga', curto: 'Manteiga', tambem: 'Também chamado de manilha, glassine ou manteca', gramaturas: [35, 40, 60] },
+  { id: 'seda', nome: 'Papel seda', curto: 'Seda', gramaturas: [18, 20, 25] },
+  { id: 'kraft', nome: 'Papel kraft', curto: 'Kraft', gramaturas: [] },
+  { id: 'panetone', nome: 'Papel para panetone', curto: 'Panetone', gramaturas: [] },
+];
+
+export const SERVICOS = [
+  { id: 'rebobinamento', nome: 'Rebobinamento', texto: 'Seu papel rebobinado no tamanho de bobina que a sua produção usa. Medidas sob consulta.' },
+  { id: 'calandragem', nome: 'Calandragem de papel', texto: 'A mesma calandra que fecha a fibra do nosso papel, a serviço do seu. Sob consulta.' },
 ];
