@@ -22,9 +22,9 @@ npm run build    # gera dist/, que sobe em qualquer hospedagem estática (Vercel
 
 ## Pendências
 
-- Gramaturas, medidas e aplicações de cada papel (`[preencher]` no catálogo).
-- Fotos reais (produtos e fábrica). Hoje o topo usa a paisagem da template Prado.
-- Domínio, para preencher `og:url` e `canonical` no `index.html`.
+- Domínio (ver "SEO" abaixo).
+- WhatsApp dos pedidos está no número de teste: voltar `WHATSAPP_PEDIDOS` e os `data-whats` para o oficial.
+- Gramaturas do kraft e do papel para panetone (hoje "sob consulta").
 
 ## SEO
 
