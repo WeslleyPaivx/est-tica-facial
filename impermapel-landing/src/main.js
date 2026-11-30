@@ -8,6 +8,7 @@ import './sections/hero.css';
 import './sections/catalogo.css';
 import './sections/qualidade.css';
 import './sections/como.css';
+import './sections/fabrica.css';
 import './sections/pedido.css';
 import './sections/fecho.css';
 
