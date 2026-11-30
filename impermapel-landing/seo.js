@@ -1,0 +1,91 @@
+// SEO gerado no build a partir de src/dados.js: dados estruturados (JSON-LD), a tabela de especificações e as
+// perguntas frequentes em HTML estático (o Google lê sem rodar JS), sitemap.xml e robots.txt.
+import { EMPRESA, FAQ, FORMATOS, PRODUTOS, SERVICOS } from './src/dados.js';
+
+// Endereço público do site. Quando o domínio chegar, troque aqui (ou defina SITE_URL no ambiente da Vercel).
+export const SITE = (process.env.SITE_URL || 'https://impermapel.vercel.app').replace(/\/$/, '');
+
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const gram = p => (p.gramaturas.length ? `${p.gramaturas.join(', ')} g/m²` : 'Sob consulta');
+const resma = FORMATOS.find(f => f.id === 'resma');
+const bobina = FORMATOS.find(f => f.id === 'bobina');
+
+export function jsonLd() {
+  const org = `${SITE}/#empresa`;
+  const grafo = [
+    {
+      '@type': 'LocalBusiness',
+      '@id': org,
+      name: EMPRESA.nome,
+      legalName: EMPRESA.razao,
+      description: 'Indústria e comércio de papéis: papel manteiga, seda, kraft e papel para panetone em resmas e bobinas, rebobinamento e calandragem.',
+      url: `${SITE}/`,
+      logo: `${SITE}/img/logo.png`,
+      image: `${SITE}/img/fabrica.webp`,
+      taxID: EMPRESA.cnpj,
+      email: EMPRESA.emails[0],
+      telephone: EMPRESA.telefones.map(t => `+55 ${t}`),
+      areaServed: { '@type': 'Country', name: 'Brasil' },
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Rua Vitória, 220 – Jardim Santa Marta',
+        addressLocality: 'Santana de Parnaíba',
+        addressRegion: 'SP',
+        postalCode: EMPRESA.cep,
+        addressCountry: 'BR',
+      },
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Catálogo de papéis e serviços',
+        itemListElement: [
+          ...PRODUTOS.map(p => ({
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Product',
+              name: p.nome,
+              ...(p.tambem ? { alternateName: p.tambem.replace('Também chamado de ', '').split(/, | ou /) } : {}),
+              description: `${p.nome} em resma (${resma.medidas.slice(0, 3).join(', ')}) ou bobina. Gramatura: ${gram(p)}.`,
+              brand: { '@type': 'Brand', name: EMPRESA.nome },
+              additionalProperty: [{ '@type': 'PropertyValue', name: 'Gramatura', value: gram(p) }],
+            },
+          })),
+          ...SERVICOS.map(s => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.nome, description: s.texto } })),
+        ],
+      },
+    },
+    { '@type': 'WebSite', '@id': `${SITE}/#site`, url: `${SITE}/`, name: EMPRESA.nome, inLanguage: 'pt-BR', publisher: { '@id': org } },
+    {
+      '@type': 'FAQPage',
+      '@id': `${SITE}/#perguntas`,
+      mainEntity: FAQ.map(([q, r]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: r } })),
+    },
+  ];
+  // "<" escapado para nada no JSON fechar a tag <script> antes da hora
+  return `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': grafo }).replace(/</g, '\\u003c')}</script>`;
+}
+
+export const tabela = () => `<div class="specs entra">
+  <table>
+    <caption>Especificações dos papéis</caption>
+    <thead><tr><th scope="col">Papel</th><th scope="col">Gramaturas</th><th scope="col">Formatos</th></tr></thead>
+    <tbody>
+${PRODUTOS.map(p => `      <tr><th scope="row">${esc(p.nome)}${p.tambem ? `<small>${esc(p.tambem)}</small>` : ''}</th><td>${esc(gram(p))}</td><td>Resma ou bobina</td></tr>`).join('\n')}
+    </tbody>
+  </table>
+  <p class="specs__nota">Resmas: ${esc(resma.medidas.slice(0, 3).join(', '))}; pedido mínimo de ${esc(resma.minimoTexto)}. Bobinas: pedido mínimo de ${esc(bobina.minimoTexto)}. Formatos específicos sob consulta.</p>
+</div>`;
+
+export const perguntas = () =>
+  FAQ.map(([q, r]) => `<details class="pergunta entra"><summary>${esc(q)}</summary><p>${esc(r)}</p></details>`).join('\n');
+
+export const sitemap = () => `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>${SITE}/</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>
+</urlset>
+`;
+
+export const robots = () => `User-agent: *
+Allow: /
+
+Sitemap: ${SITE}/sitemap.xml
+`;

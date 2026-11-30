@@ -152,7 +152,7 @@ function servicos() {
     const foto = s.foto
       ? [el('img', { class: 'servico__foto', src: s.foto.src, ...(s.foto.srcset ? { srcset: s.foto.srcset, sizes: '(max-width: 900px) 100vw, 50vw' } : {}), alt: s.foto.alt, loading: 'lazy', decoding: 'async', width: '640', height: '480' })]
       : [];
-    caixa.append(el('article', { class: 'servico entra' }, ...foto, el('h3', {}, s.nome), el('p', {}, s.texto), botao, aviso));
+    caixa.append(el('article', { class: 'servico entra' }, ...foto, el('h4', {}, s.nome), el('p', {}, s.texto), botao, aviso));
   }
 }
 

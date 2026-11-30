@@ -5,7 +5,7 @@
   --branco: #fff;
   --tinta: #111511;
   --tinta-2: #565d57;
-  --tinta-3: #8a918b;
+  --tinta-3: #666d67; /* contraste AA (≥ 4,5:1) em texto pequeno sobre branco e papel */
   --fio: rgba(17, 21, 17, 0.09);
 
   /* verde da marca (tirado da logo: #69754f) */
