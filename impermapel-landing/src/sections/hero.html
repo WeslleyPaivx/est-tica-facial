@@ -1,9 +1,9 @@
-<header class="hero" id="topo" data-hero data-hero-card>
-  <div class="hero__ceu" data-camada="ceu" aria-hidden="true">
-    <picture>
-      <source media="(max-width: 760px), (orientation: portrait) and (max-width: 1100px)" srcset="/img/hero-ceu-celular.webp">
-      <img src="/img/hero-ceu-1600.webp" srcset="/img/hero-ceu-1600.webp 1600w, /img/hero-ceu.webp 2400w" sizes="100vw" alt="" fetchpriority="high" decoding="async">
-    </picture>
+<header class="hero" id="topo" data-hero>
+  <div class="hero__fundo" aria-hidden="true">
+    <video class="hero__video" data-video muted loop playsinline preload="none" poster="/img/agua.webp">
+      <source media="(max-width: 760px)" src="/img/agua-celular.mp4" type="video/mp4">
+      <source src="/img/agua.mp4" type="video/mp4">
+    </video>
   </div>
 
   <div class="hero__conteudo">
@@ -22,7 +22,7 @@
       </a>
     </div>
 
-    <div class="hero__app" data-hero-app>
+    <div class="hero__app">
       <div class="ficha" data-ficha>
         <div class="ficha__marca"><img src="/img/logo.png" alt="" width="420" height="206"></div>
         <div class="ficha__topo">
@@ -38,7 +38,7 @@
           <p class="ficha__formato" data-f="formato">Resma</p>
           <h2 class="ficha__nome" data-f="nome">Papel impermeável em resma</h2>
           <p class="rotulo">Gramatura</p>
-          <div class="chips" data-f="gramaturas" data-crista></div>
+          <div class="chips" data-f="gramaturas"></div>
           <dl class="ficha__specs">
             <div><dt><svg class="ico"><use href="#i-palete"/></svg> Pedido mínimo</dt><dd data-f="minimo">100 pacotes (1 palete)</dd></div>
             <div><dt><svg class="ico"><use href="#i-relogio"/></svg> Prazo médio</dt><dd>15 dias após a confirmação</dd></div>
@@ -59,16 +59,4 @@
     </div>
   </div>
 
-  <div class="hero__colinas" data-camada="colinas" aria-hidden="true">
-    <picture>
-      <source media="(max-width: 760px), (orientation: portrait) and (max-width: 1100px)" srcset="/img/hero-colinas-celular.webp">
-      <img src="/img/hero-colinas-1600.webp" srcset="/img/hero-colinas-1600.webp 1600w, /img/hero-colinas.webp 2400w" sizes="100vw" alt="" decoding="async">
-    </picture>
-  </div>
-
-  <ul class="hero__prova" data-prova>
-    <li>Resmas e bobinas</li>
-    <li>Entrega em todo o Brasil</li>
-    <li>Indústria em Santana de Parnaíba</li>
-  </ul>
 </header>

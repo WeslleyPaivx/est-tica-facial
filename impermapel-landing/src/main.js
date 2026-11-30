@@ -13,20 +13,15 @@ import './sections/pedido.css';
 import './sections/fecho.css';
 
 import { orcamento } from './orcamento.js';
-import { hero } from './motion/hero.js';
 import { entradas } from './motion/entradas.js';
 import { rolagem } from './motion/rolagem.js';
 
-// a ficha precisa estar montada antes do hero medir onde a crista passa
 orcamento();
-hero();
 entradas();
 
-// o hero entra quando as imagens dele decodificam (ou em 2,5 s, se a rede estiver lenta)
+// a ficha do topo sobe quando as fontes carregam (ou em 1,5 s, se a rede estiver lenta)
 const heroEl = document.querySelector('[data-hero]');
-const imgs = [...heroEl.querySelectorAll('img')].map(i => i.decode().catch(() => {}));
-Promise.race([Promise.all([...imgs, document.fonts.ready]), new Promise(r => setTimeout(r, 2500))])
-  .then(() => heroEl.classList.add('is-pronto'));
+Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]).then(() => heroEl.classList.add('is-pronto'));
 
 // nav: vidro depois de 80 px; some ao descer e volta ao subir. Botão do WhatsApp some sobre o formulário.
 const nav = document.querySelector('[data-nav]');
@@ -45,10 +40,13 @@ rolagem(() => {
   return false;
 });
 
-// o vídeo da calandra só baixa e roda enquanto está na tela; com movimento reduzido ou economia de dados, fica o pôster
-const video = document.querySelector('[data-video]');
-if (video && !matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData) {
-  new IntersectionObserver(([e]) => (e.isIntersecting ? video.play().catch(() => {}) : video.pause()), { rootMargin: '200px 0px' }).observe(video);
+// vídeos (água no topo, calandra) só baixam depois que a página carregou e só rodam enquanto estão na tela;
+// com movimento reduzido ou economia de dados, fica a imagem parada
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData) {
+  addEventListener('load', () => {
+    const io = new IntersectionObserver(es => es.forEach(e => (e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause())), { rootMargin: '200px 0px' });
+    document.querySelectorAll('[data-video]').forEach(v => io.observe(v));
+  }, { once: true });
 }
 
 document.querySelector('[data-ano]').textContent = new Date().getFullYear();
