@@ -6,6 +6,7 @@ import './styles/controles.css';
 import './sections/nav.css';
 import './sections/hero.css';
 import './sections/catalogo.css';
+import './sections/qualidade.css';
 import './sections/como.css';
 import './sections/pedido.css';
 import './sections/fecho.css';
@@ -42,5 +43,11 @@ rolagem(() => {
   flutua.classList.toggle('is-fora', y < 300 || (r.top < innerHeight * 0.8 && r.bottom > innerHeight * 0.2));
   return false;
 });
+
+// o vídeo da calandra só baixa e roda enquanto está na tela; com movimento reduzido ou economia de dados, fica o pôster
+const video = document.querySelector('[data-video]');
+if (video && !matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData) {
+  new IntersectionObserver(([e]) => (e.isIntersecting ? video.play().catch(() => {}) : video.pause()), { rootMargin: '200px 0px' }).observe(video);
+}
 
 document.querySelector('[data-ano]').textContent = new Date().getFullYear();
