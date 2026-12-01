@@ -33,13 +33,7 @@
 .passo h3 { margin: 8px 0 6px; font-family: var(--serifa); font-weight: 400; font-size: var(--t-card); letter-spacing: -0.028em; line-height: 1.08; }
 .passo p { max-width: 24em; font-size: 15px; opacity: 0.8; }
 
-.condicoes { display: grid; grid-template-columns: repeat(4, 1fr); margin: clamp(40px, 6vw, 72px) var(--respiro) 0; border-top: 1px solid var(--fio); }
-.condicoes div { padding: 18px 20px 0 0; }
-.condicoes dt { color: var(--tinta-3); font-size: 13px; }
-.condicoes dd { margin: 4px 0 0; font-size: 17px; text-wrap: balance; }
-
 @media (max-width: 900px) {
   .como__cards { grid-template-columns: 1fr; }
   .passo { min-height: 0; gap: 28px; }
-  .condicoes { grid-template-columns: 1fr 1fr; gap: 0 16px; }
 }

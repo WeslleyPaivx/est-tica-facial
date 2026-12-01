@@ -1,16 +1,20 @@
-.faixa { padding: clamp(96px, 16vh, 180px) var(--respiro); text-align: center; }
-.faixa__frase { font-size: clamp(27px, 4.6vw, 76px); }
-.faixa__frase em { color: var(--verde-700); }
-
 .secao-topo { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 64px; flex-wrap: wrap; padding: 0 var(--respiro); margin-bottom: clamp(28px, 4vw, 48px); }
 .secao-topo .lead { max-width: 30em; }
 
-.catalogo { padding-bottom: clamp(48px, 8vh, 96px); }
-.catalogo__grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: var(--margem); padding: 0 var(--margem); }
-.produto { padding: clamp(22px, 2.6vw, 36px); border-radius: var(--r-card); background: var(--papel); box-shadow: inset 0 0 0 1px var(--fio); }
-.produto__formato { display: inline-block; padding: 4px 12px; border-radius: 999px; background: var(--verde-100); color: var(--verde-900); font-size: 13px; font-weight: 500; }
-.produto__nome { margin: 14px 0 6px; font-family: var(--serifa); font-weight: 400; font-size: var(--t-card); letter-spacing: -0.028em; line-height: 1.08; }
-.produto__tambem { color: var(--tinta-2); font-size: 14px; }
+/* catálogo: cards leves (HTML estático gerado em seo.js); o pedido se monta só na ficha do topo */
+.catalogo { padding: clamp(32px, 6vh, 72px) 0 clamp(48px, 8vh, 96px); }
+.catalogo__grade { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--margem); padding: 0 var(--margem); }
+@media (max-width: 1100px) { .catalogo__grade { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .catalogo__grade { grid-template-columns: 1fr; } }
+.produto { display: flex; flex-direction: column; padding: clamp(20px, 2.2vw, 30px); border-radius: var(--r-card); background: var(--papel); box-shadow: inset 0 0 0 1px var(--fio); }
+.produto__nome { margin-bottom: 6px; font-family: var(--serifa); font-weight: 400; font-size: var(--t-card); letter-spacing: -0.028em; line-height: 1.08; }
+.produto__tambem { margin-bottom: 4px; color: var(--tinta-2); font-size: 14px; }
+.produto .rotulo { margin-top: 16px; }
+.produto .chips { list-style: none; }
+.produto__formatos { margin-bottom: 22px; font-size: 15px; }
+.produto__montar { align-self: flex-start; margin-top: auto; }
+.chip--info { display: inline-flex; align-items: center; cursor: default; }
+.catalogo__nota { grid-column: 1 / -1; padding: 6px var(--respiro) 0; color: var(--tinta-2); font-size: 14px; }
 
 .servicos { margin-top: clamp(40px, 6vw, 72px); }
 .servicos__titulo { padding: 0 var(--respiro); margin-bottom: 16px; font-family: var(--serifa); font-weight: 400; font-size: var(--t-card); letter-spacing: -0.028em; }
@@ -20,23 +24,9 @@
 .servico h4 { font-family: var(--serifa); font-weight: 400; font-size: 26px; letter-spacing: -0.025em; }
 .servico p { max-width: 30em; color: var(--tinta-2); }
 .servico .aviso { margin: 0; }
-.produto__specs { display: grid; margin: 20px 0 22px; border-top: 1px solid var(--fio); }
-.produto__specs div { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--fio); font-size: 14.5px; }
-.produto__specs dt { color: var(--tinta-2); }
-.produto__specs dd { margin: 0; text-align: right; font-weight: 500; }
-
-/* tabela de especificações (HTML estático gerado de dados.js) */
-.specs { margin: clamp(32px, 5vw, 56px) var(--respiro) 0; overflow-x: auto; }
-.specs table { width: 100%; border-collapse: collapse; font-size: 15px; }
-.specs caption { text-align: left; margin-bottom: 12px; font-family: var(--serifa); font-size: var(--t-card); letter-spacing: -0.028em; }
-.specs th, .specs td { padding: 12px 16px 12px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--fio); font-weight: 400; }
-.specs thead th { color: var(--tinta-3); font-size: 13px; }
-.specs tbody th { font-weight: 500; }
-.specs tbody th small { display: block; color: var(--tinta-2); font-weight: 400; font-size: 13px; }
-.specs__nota { margin-top: 12px; color: var(--tinta-2); font-size: 14px; }
 
 /* perguntas frequentes: <details> nativo, abre sem JS */
-.perguntas { padding: clamp(24px, 4vh, 48px) 0 clamp(64px, 10vh, 120px); }
+.perguntas { padding: clamp(48px, 8vh, 96px) 0 clamp(64px, 10vh, 120px); }
 .perguntas__lista { display: grid; gap: var(--margem); padding: 0 var(--margem); }
 .pergunta { border-radius: var(--r-dentro); background: var(--papel); box-shadow: inset 0 0 0 1px var(--fio); }
 .pergunta summary { display: flex; justify-content: space-between; gap: 16px; padding: 18px 22px; cursor: pointer; font-size: 17px; list-style: none; border-radius: var(--r-dentro); }

@@ -1,7 +1,9 @@
-// A ficha do topo, os cards do catálogo e dos serviços, a lista de orçamento e o formulário.
+// A ficha do topo (único lugar onde se monta o pedido), os botões "Montar pedido" do catálogo, os serviços,
+// a lista de orçamento e o formulário.
 // Texto vindo de quem preenche só entra no DOM por textContent (nunca innerHTML).
 import { FORMATOS, PRODUTOS, SERVICOS, WHATSAPP_PEDIDOS, EMAIL_PEDIDOS } from './dados.js';
 import { erroQuantidade, errosContato, linhaItem, linkEmail, linkWhatsApp, mensagem } from './pedido.js';
+import { lenis } from './motion/rolagem.js';
 
 const itens = [];
 const $ = (sel, raiz = document) => raiz.querySelector(sel);
@@ -114,29 +116,20 @@ function ficha() {
     }),
   );
   mostra(PRODUTOS[0]);
+  return mostra;
 }
 
-function catalogo() {
-  const grade = $('[data-catalogo]');
-  if (!grade) return;
-  const spec = (rotulo, valor) => el('div', {}, el('dt', {}, rotulo), el('dd', {}, valor));
-  for (const p of PRODUTOS) {
-    const card = el(
-      'article',
-      { class: 'produto entra', id: `produto-${p.id}` },
-      el('span', { class: 'produto__formato' }, resumoGramaturas(p)),
-      el('h3', { class: 'produto__nome' }, p.nome),
-      ...(p.tambem ? [el('p', { class: 'produto__tambem' }, p.tambem)] : []),
-      el('dl', { class: 'produto__specs' },
-        spec('Formatos', 'Resma ou bobina'),
-        spec('Pedido mínimo', el('span', { 'data-f': 'minimo' })),
-        spec('Prazo médio', '15 dias após a confirmação'),
-      ),
-      ...controles(),
-    );
-    grade.append(card);
-    montaControle(card, p);
-  }
+// "Montar pedido" nos cards do catálogo: abre o papel na ficha do topo e rola até ela
+function catalogo(mostra) {
+  $$('[data-montar]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    mostra(PRODUTOS.find(p => p.id === a.dataset.montar));
+    // destino calculado pela posição real (scrollTo(elemento) do Lenis passava do ponto)
+    const y = $('#ficha').getBoundingClientRect().top + scrollY - 90;
+    if (lenis) lenis.scrollTo(y);
+    else scrollTo(0, y);
+    $('[data-abas] [aria-selected="true"]')?.focus({ preventScroll: true });
+  }));
 }
 
 function servicos() {
@@ -223,8 +216,8 @@ function formulario() {
 }
 
 export function orcamento() {
-  ficha();
-  catalogo();
+  const mostra = ficha();
+  if (mostra) catalogo(mostra);
   servicos();
   formulario();
   desenhaLista();

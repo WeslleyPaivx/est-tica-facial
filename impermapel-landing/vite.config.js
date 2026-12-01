@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { SITE, jsonLd, perguntas, robots, sitemap, tabela } from './seo.js';
+import { SITE, cards, jsonLd, perguntas, robots, sitemap } from './seo.js';
 
 // Uma seção por arquivo: <!-- @secao hero --> no index.html vira o conteúdo de src/sections/hero.html
 // (vale dentro das próprias seções: o hero inclui o app).
@@ -14,7 +14,7 @@ const seo = html =>
   html
     .replaceAll('%SITE%', SITE)
     .replace('<!-- @seo json-ld -->', jsonLd())
-    .replace('<!-- @seo tabela -->', tabela())
+    .replace('<!-- @seo cards -->', cards())
     .replace('<!-- @seo perguntas -->', perguntas());
 
 const secoes = () => ({

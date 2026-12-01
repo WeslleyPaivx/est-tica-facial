@@ -1,4 +1,4 @@
-// SEO gerado no build a partir de src/dados.js: dados estruturados (JSON-LD), a tabela de especificações e as
+// SEO gerado no build a partir de src/dados.js: dados estruturados (JSON-LD), os cards do catálogo e as
 // perguntas frequentes em HTML estático (o Google lê sem rodar JS), sitemap.xml e robots.txt.
 import { EMPRESA, FAQ, FORMATOS, PRODUTOS, SERVICOS } from './src/dados.js';
 
@@ -8,7 +8,6 @@ export const SITE = (process.env.SITE_URL || 'https://impermapel.vercel.app').re
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const gram = p => (p.gramaturas.length ? `${p.gramaturas.join(', ')} g/m²` : 'Sob consulta');
 const resma = FORMATOS.find(f => f.id === 'resma');
-const bobina = FORMATOS.find(f => f.id === 'bobina');
 
 export function jsonLd() {
   const org = `${SITE}/#empresa`;
@@ -64,16 +63,18 @@ export function jsonLd() {
   return `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': grafo }).replace(/</g, '\\u003c')}</script>`;
 }
 
-export const tabela = () => `<div class="specs entra">
-  <table>
-    <caption>Especificações dos papéis</caption>
-    <thead><tr><th scope="col">Papel</th><th scope="col">Gramaturas</th><th scope="col">Formatos</th></tr></thead>
-    <tbody>
-${PRODUTOS.map(p => `      <tr><th scope="row">${esc(p.nome)}${p.tambem ? `<small>${esc(p.tambem)}</small>` : ''}</th><td>${esc(gram(p))}</td><td>Resma ou bobina</td></tr>`).join('\n')}
-    </tbody>
-  </table>
-  <p class="specs__nota">Resmas: ${esc(resma.medidas.slice(0, 3).join(', '))}; pedido mínimo de ${esc(resma.minimoTexto)}. Bobinas: pedido mínimo de ${esc(bobina.minimoTexto)}. Formatos específicos sob consulta.</p>
-</div>`;
+// cards do catálogo em HTML estático (o Google lê sem JS); "Montar pedido" abre o papel na ficha do topo
+export const cards = () =>
+  PRODUTOS.map(p => `<article class="produto entra" id="produto-${p.id}">
+  <h3 class="produto__nome">${esc(p.nome)}</h3>
+  ${p.tambem ? `<p class="produto__tambem">${esc(p.tambem)}</p>` : ''}
+  <p class="rotulo">Gramaturas</p>
+  <ul class="chips">${p.gramaturas.length ? p.gramaturas.map(g => `<li class="chip chip--info">${g} g/m²</li>`).join('') : '<li class="chip chip--info chip--vazio">Sob consulta</li>'}</ul>
+  <p class="rotulo rotulo--entre">Formatos</p>
+  <p class="produto__formatos">Resma ou bobina</p>
+  <a class="btn btn--escuro produto__montar" href="#ficha" data-montar="${p.id}">Montar pedido <span class="seta"><svg class="ico"><use href="#i-seta"/></svg><svg class="ico"><use href="#i-seta"/></svg></span></a>
+</article>`).join('\n') +
+  `\n<p class="catalogo__nota">Resmas em ${esc(resma.medidas.slice(0, 3).join(', '))}. Formatos específicos sob consulta.</p>`;
 
 export const perguntas = () =>
   FAQ.map(([q, r]) => `<details class="pergunta entra"><summary>${esc(q)}</summary><p>${esc(r)}</p></details>`).join('\n');

@@ -52,7 +52,7 @@ export const FAQ = [
   ['Qual é o pedido mínimo?', 'Resmas: 100 pacotes, que é 1 palete. Bobinas: 1.000 kg.'],
   ['Qual o prazo de entrega e para onde vocês entregam?', 'Atendemos todo o Brasil. O prazo é sob consulta, em média 15 dias após a confirmação do pedido.'],
   ['Vocês fazem rebobinamento e calandragem de papel?', 'Sim, sob consulta. Inclua o serviço no orçamento e o comercial combina os detalhes com você.'],
-  ['Como faço um pedido?', 'Monte a lista no catálogo, preencha os dados da empresa e envie pelo WhatsApp ou por e-mail. O comercial responde com preço e prazo.'],
+  ['Como faço um pedido?', 'Escolha o papel no catálogo, monte a lista na ficha técnica do topo da página, preencha os dados da empresa e envie pelo WhatsApp ou por e-mail. O comercial responde com preço e prazo.'],
 ];
 
 export const SERVICOS = [
@@ -65,7 +65,7 @@ export const SERVICOS = [
   {
     id: 'calandragem',
     nome: 'Calandragem de papel',
-    texto: 'A mesma calandra que fecha a fibra do nosso papel, a serviço do seu. Sob consulta.',
+    texto: 'Calandramos o seu papel para deixar a superfície mais lisa e fechada. Sob consulta.',
     foto: { src: '/img/calandragem.webp', alt: 'Cilindros da calandra da Impermapel' },
   },
 ];
