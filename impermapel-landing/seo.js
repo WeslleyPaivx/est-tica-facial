@@ -19,7 +19,7 @@ export function jsonLd() {
       legalName: EMPRESA.razao,
       description: 'Indústria e comércio de papéis: papel manteiga, seda, kraft e papel para panetone em resmas e bobinas, rebobinamento e calandragem.',
       url: `${SITE}/`,
-      logo: `${SITE}/img/logo.png`,
+      logo: `${SITE}/apple-touch-icon.png`,
       image: `${SITE}/img/fabrica.webp`,
       taxID: EMPRESA.cnpj,
       email: EMPRESA.emails[0],
